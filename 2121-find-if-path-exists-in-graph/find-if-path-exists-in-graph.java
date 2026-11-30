@@ -1,28 +1,31 @@
 class Solution {
-    public boolean validPath(int n, int[][] arr, int source, int destination) {
-        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+    public boolean validPath(int n, int[][] edges, int src, int dest) {
+        int m = edges.length;
+        boolean[] vist = new boolean[n+1];
+        List<List<Integer>> adj = new ArrayList<>();
         for(int i=0; i<n; i++) adj.add(new ArrayList<>());
-        for(int i=0; i<arr.length; i++){
-            int u = arr[i][0];
-            int v = arr[i][1];
-            adj.get(u).add(v);
-            adj.get(v).add(u);
+        for(int i=0; i<m; i++){
+           int u = edges[i][0];
+           int v = edges[i][1];
+           adj.get(u).add(v);
+           adj.get(v).add(u);
         }
-        boolean[] vis = new boolean[n+1];
+        return bfs(src , dest , vist , adj);
+    }
+    public boolean bfs(int src , int dest , boolean[] vist , List<List<Integer>> adj){
         Queue<Integer> q = new LinkedList<>();
-        boolean ans = false;
-        q.add(source);
-        vis[source] = true;
+        q.add(src);
+        vist[src] = true;
         while(!q.isEmpty()){
             int top = q.remove();
-            for(int ele : adj.get(top)){
-                if(!vis[ele]){
+            if(vist[dest]) return true;
+            for(int ele : adj.get(top)) {
+                if(!vist[ele]){
                     q.add(ele);
-                    vis[ele] = true;
+                    vist[ele] = true;
                 }
             }
-            if(vis[destination]) return true;
-        }
-        return false;
+        }   
+        return false; 
     }
 }
