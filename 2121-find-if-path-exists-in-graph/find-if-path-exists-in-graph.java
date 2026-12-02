@@ -10,7 +10,15 @@ class Solution {
            adj.get(u).add(v);
            adj.get(v).add(u);
         }
-        return bfs(src , dest , vist , adj);
+        return dfs(src , dest , vist , adj);
+    }
+    public boolean dfs(int src , int dest , boolean[] visit , List<List<Integer>> adj){
+        if(src == dest) return true;
+        visit[src] = true;
+        for(int ele : adj.get(src)){
+            if(!visit[ele]) if(dfs(ele , dest , visit , adj)) return true;;
+        }
+        return false;
     }
     public boolean bfs(int src , int dest , boolean[] vist , List<List<Integer>> adj){
         Queue<Integer> q = new LinkedList<>();
