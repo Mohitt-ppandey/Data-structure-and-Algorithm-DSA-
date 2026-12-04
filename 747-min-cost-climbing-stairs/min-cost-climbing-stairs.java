@@ -1,15 +1,18 @@
 class Solution {
     static int[] dp;
     public int minCostClimbingStairs(int[] cost) {
-        dp = new int[cost.length];
+        int n = cost.length;
+        dp = new int[n];
         Arrays.fill(dp , -1);
-        return Math.min(minCost(cost , 0) , minCost(cost , 1));
+        return Math.min(minCost(0 , cost) , minCost(1 , cost));
     }
-    public static int minCost(int[] cost , int idx) {
-        if (idx >= cost.length) return 0;
-        if(dp[idx] != -1) return dp[idx];
-        int a = cost[idx] + minCost(cost , idx+1);
-        int b = cost[idx] + minCost(cost , idx+2);
-        return dp[idx] = Math.min(a , b);
+    public int minCost(int i , int[] cost){
+        int n = cost.length;
+        if(i >= n) return 0;
+        if(i == n-1) return cost[i];
+        if(dp[i] != -1) return dp[i];
+        int a = cost[i] + minCost(i+1 , cost);
+        int b = cost[i] + minCost(i+2 , cost);
+        return dp[i] = Math.min(a , b);
     }
 }
