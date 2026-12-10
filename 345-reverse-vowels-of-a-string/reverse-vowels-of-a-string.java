@@ -6,17 +6,19 @@ class Solution {
         while(i<=j){
             char c1 = Character.toLowerCase(s.charAt(i));
             char c2 = Character.toLowerCase(s.charAt(j));
-            if(c1 != 'a' && c1 != 'e' && c1 != 'i' && c1 != 'o' && c1 != 'u') i++;    
-            if(c2 != 'a' && c2 != 'e' && c2 != 'i' && c2 != 'o' && c2 != 'u') j--; 
-            if((c1 == 'a' || c1 == 'e' || c1 == 'i' || c1 == 'o' || c1 == 'u') && (c2 == 'a' || c2 == 'e' || c2 == 'i' || c2 == 'o' || c2 == 'u')) {
+            if(!isVowel(c1)) i++;    
+            else if(!isVowel(c2)) j--; 
+            else {
                 char temp = arr[i];
                 arr[i] = arr[j];
                 arr[j] = temp;
                 i++;
                 j--;
             }
-
         }
         return new String(arr);
+    }
+    public boolean isVowel(char ch){
+        return (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u');
     }
 }
