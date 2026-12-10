@@ -1,14 +1,16 @@
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.StringTokenizer;
-
 class Solution {
     public String reverseWords(String s) {
-        StringTokenizer st = new StringTokenizer(s);
-        Deque<String> stack = new ArrayDeque<>();
-        while (st.hasMoreTokens()) {
-            stack.push(st.nextToken());
+        int n = s.length();
+        StringBuilder sb = new StringBuilder();
+        int i = n-1;
+        while(i >= 0){
+            while(i >= 0 && s.charAt(i) == ' ') i--;
+            if(i < 0) break;
+            int end = i;
+            while(i>=0 && s.charAt(i) != ' ') i--;
+            if(!sb.isEmpty()) sb.append(' ');
+            sb.append(s , i+1 , end+1);
         }
-        return String.join(" ", stack);
+        return sb.toString();
     }
 }
