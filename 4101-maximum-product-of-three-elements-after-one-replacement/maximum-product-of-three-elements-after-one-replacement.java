@@ -4,6 +4,6 @@ class Solution {
         int[] arr = new int[n];
         for(int i=0; i<n; i++) arr[i] = Math.abs(nums[i]);
         Arrays.sort(arr);
-        return (long)arr[n-1] * arr[n-2] * 100_000L;
+        return (long)arr[n-1] * arr[n-2] * (long)1e5;
     }
 }
