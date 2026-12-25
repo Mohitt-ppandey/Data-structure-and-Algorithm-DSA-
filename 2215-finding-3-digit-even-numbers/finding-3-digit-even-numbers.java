@@ -1,15 +1,26 @@
 class Solution {
     public int[] findEvenNumbers(int[] arr) {
         int n = arr.length;
-        HashSet<Integer> set = new HashSet<>();
-        for(int i=0; i<n; i++){
-            for(int j=0; j<n; j++){
-                for(int k=0; k<n; k++){
-                    if(i == j || j == k || i == k) continue;
-                    int x = (arr[i]*100 + arr[j]*10 + arr[k]);
-                    if(x >= 100 && x%2 == 0) set.add(x);
+        int[] freq = new int[10];
+        for(int i=0; i<n; i++) freq[arr[i]]++;
+
+        Set<Integer> set = new HashSet<>();
+        for(int i=1; i<10; i++){
+            if(freq[i] == 0) continue;
+            freq[i]--;
+            for(int j=0; j<10; j++){
+                if(freq[j] == 0) continue;
+                freq[j]--;
+                for(int k=0; k<10; k+=2){
+                    if(freq[k] == 0) continue;
+                    freq[k]--;
+                    int x = i*100 + j*10 + k;
+                    set.add(x);
+                    freq[k]++;
                 }
+                freq[j]++;
             }
+            freq[i]++;
         }
         int[] ans = new int[set.size()];
         int i = 0;
