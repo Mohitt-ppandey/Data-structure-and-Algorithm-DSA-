@@ -4,7 +4,7 @@ class Solution {
         int[] freq = new int[10];
         for(int i=0; i<n; i++) freq[arr[i]]++;
 
-        Set<Integer> set = new HashSet<>();
+        List<Integer> list = new ArrayList<>();
         for(int i=1; i<10; i++){
             if(freq[i] == 0) continue;
             freq[i]--;
@@ -15,17 +15,17 @@ class Solution {
                     if(freq[k] == 0) continue;
                     freq[k]--;
                     int x = i*100 + j*10 + k;
-                    set.add(x);
+                    list.add(x);
                     freq[k]++;
                 }
                 freq[j]++;
             }
             freq[i]++;
         }
-        int[] ans = new int[set.size()];
+        int[] ans = new int[list.size()];
         int i = 0;
-        for(int ele : set) ans[i++] = ele;
-        Arrays.sort(ans);
+        for(int ele : list) ans[i++] = ele;
+        //Arrays.sort(ans);
         return ans;
     }
 }
