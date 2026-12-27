@@ -1,7 +1,7 @@
 class Solution {
     public int maxWidthRamp(int[] arr) {
         int n = arr.length;
-        Stack<Integer> st = new Stack();
+        Stack<Integer> st = new Stack<>();
         for(int i=0; i<n; i++){
             if(st.isEmpty() || arr[st.peek()] >= arr[i]) st.push(i);
         }
