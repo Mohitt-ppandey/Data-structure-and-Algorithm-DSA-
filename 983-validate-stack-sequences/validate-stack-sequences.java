@@ -10,11 +10,6 @@ class Solution {
                 j++;
             }
         }
-        while(j<n) {
-            if(st.peek() == popped[j]) st.pop();
-            else return false;
-            j++;
-        }
-        return true;
+        return st.isEmpty();
     }
 }
