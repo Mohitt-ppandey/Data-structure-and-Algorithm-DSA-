@@ -9,26 +9,26 @@ class Solution {
             pse[i] = st.isEmpty() ? -1 : st.peek();
             st.push(i);    
         }
-        Stack<Integer> stk = new Stack<>();
+        st.clear();
         for(int i=n-1; i>=0; i--){
-            while(!stk.isEmpty() && arr[stk.peek()] > arr[i]) stk.pop();
-            nse[i] = stk.isEmpty() ? n : stk.peek();
-            stk.push(i);   
+            while(!st.isEmpty() && arr[st.peek()] > arr[i]) st.pop();
+            nse[i] = st.isEmpty() ? n : st.peek();
+            st.push(i);   
         }
 
         int[] pge = new int[n];
         int[] nge = new int[n];
-        Stack<Integer> st1 = new Stack<>();
+        st.clear();
         for(int i=0; i<n; i++){
-            while(!st1.isEmpty() && arr[st1.peek()] <= arr[i]) st1.pop();
-            pge[i] = st1.isEmpty() ? -1 : st1.peek();
-            st1.push(i);  
+            while(!st.isEmpty() && arr[st.peek()] <= arr[i]) st.pop();
+            pge[i] = st.isEmpty() ? -1 : st.peek();
+            st.push(i);  
         }
-        Stack<Integer> stk1 = new Stack<>();
+        st.clear();
         for(int i=n-1; i>=0; i--){
-            while(!stk1.isEmpty() && arr[stk1.peek()] < arr[i]) stk1.pop();
-            nge[i] = stk1.isEmpty() ? n : stk1.peek();
-            stk1.push(i);   
+            while(!st.isEmpty() && arr[st.peek()] < arr[i]) st.pop();
+            nge[i] = st.isEmpty() ? n : st.peek();
+            st.push(i);   
         }
         long min = 0;
         for(int i=0; i<n; i++){
